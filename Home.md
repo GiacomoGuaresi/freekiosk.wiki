@@ -1,32 +1,44 @@
-# FreeKiosk Wiki
+<div align="center">
 
-Welcome to the FreeKiosk documentation hub.
+# 📚 FreeKiosk Documentation Hub
 
-This wiki organizes product, setup, integration, and development information that was previously concentrated in `README.md`.
+_Operational guides, integrations and technical reference for production kiosk deployments._
 
-## Start Here
+<p>
+  <a href="../README.md">Main README</a> •
+  <a href="installation.md">Install</a> •
+  <a href="rest-api.md">REST API</a> •
+  <a href="MQTT.md">MQTT</a>
+</p>
 
-- [Installation](Installation.md)
-- [Features and Modes](Features-and-Modes.md)
-- [Integrations](Integrations.md)
-- [Roadmap and Changelog](Roadmap-and-Changelog.md)
-- [Development](Development.md)
+</div>
 
-## What is FreeKiosk
+> [!NOTE]
+> This folder is the source of truth for GitHub Wiki publishing.
 
-FreeKiosk is a free, open-source kiosk app for Android tablets.
+## 🧭 Start Here
 
-Main capabilities:
+| Guide | Best For | Link |
+|---|---|---|
+| Installation | First setup on a tablet | [Open](installation.md) |
+| Features and Modes | Choosing kiosk/display mode | [Open](features-and-modes.md) |
+| Integrations | Home Assistant / automation overview | [Open](INTEGRATIONS.md) |
+| FAQ | Quick answers and troubleshooting | [Open](faq.md) |
 
-- Full lockdown with Android `Device Owner`
-- WebView mode and External App mode
-- PIN/password protection and optional screen pinning
-- Home Assistant integrations via REST API and MQTT
-- ADB headless provisioning for large deployments
+## 🛠 Technical Reference
 
-## Quick Links
+| Reference | Scope | Link |
+|---|---|---|
+| ADB Configuration | Headless provisioning and scripts | [Open](adb-configuration.md) |
+| REST API | Endpoints and payloads | [Open](rest-api.md) |
+| MQTT | Topics, discovery, commands | [Open](MQTT.md) |
+| Roadmap and Changelog | Release highlights and direction | [Open](roadmap-and-changelog.md) |
+| Development | Local setup and build flow | [Open](development.md) |
+| Pipeline and Wiki Sync | Docs publication workflow | [Open](pipeline-and-wiki-sync.md) |
+
+## 🌐 Project Links
 
 - Website: [freekiosk.app](https://freekiosk.app)
 - Releases: [GitHub Releases](https://github.com/rushb-fr/freekiosk/releases)
 - Issues: [GitHub Issues](https://github.com/rushb-fr/freekiosk/issues)
-- FAQ: [FAQ](../docs/FAQ.md)
+- Discussions: [GitHub Discussions](https://github.com/rushb-fr/freekiosk/discussions)
