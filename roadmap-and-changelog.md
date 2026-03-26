@@ -10,6 +10,16 @@
   <a href="development.md">👨‍💻 Development</a>
 </p>
 
+## 📋 Table of Contents
+
+- [📖 Overview](#-overview)
+- [🔧 Configuration](#-configuration)
+- [🚀 Getting Started](#-getting-started)
+- [📋 Features](#-features)
+- [🚨 Troubleshooting](#-troubleshooting)
+- [🔗 Related Resources](#-related-resources)
+
+
 
 
 > [!IMPORTANT]
@@ -97,7 +107,6 @@
 > - [Issues](https://github.com/rushb-fr/freekiosk/issues)
 > - [Discussions](https://github.com/rushb-fr/freekiosk/discussions)
 
----
 
 ## 🎯 Detailed Feature Progress
 
@@ -200,7 +209,6 @@
 
 
 
----
 
 ## 📈 Development Progress
 
@@ -219,7 +227,6 @@
 
 
 
----
 
 ## 🤝 How to Influence the Roadmap
 
@@ -237,7 +244,6 @@
 
 
 
----
 
 ## 🔗 Related Resources
 
@@ -254,7 +260,6 @@
 
 
 
----
 
 
 

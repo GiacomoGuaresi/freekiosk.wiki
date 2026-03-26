@@ -10,6 +10,16 @@
   <a href="MQTT.md">📡 MQTT</a>
 </p>
 
+## 📋 Table of Contents
+
+- [📖 Overview](#-overview)
+- [🔧 Configuration](#-configuration)
+- [🚀 Getting Started](#-getting-started)
+- [📋 Features](#-features)
+- [🚨 Troubleshooting](#-troubleshooting)
+- [🔗 Related Resources](#-related-resources)
+
+
 
 
 > [!IMPORTANT]
@@ -209,7 +219,6 @@ adb shell am start -n com.freekiosk/.MainActivity \
 > [!NOTE]
 > For complete ADB provisioning guide, see [ADB Configuration Guide](ADB-Configuration).
 
----
 
 ## 🎯 Choosing Your Integration
 
@@ -239,7 +248,6 @@ adb shell am start -n com.freekiosk/.MainActivity \
 
 
 
----
 
 ## 🔗 Related Documentation
 
@@ -255,7 +263,6 @@ adb shell am start -n com.freekiosk/.MainActivity \
 
 
 
----
 
 
 
