@@ -1,329 +1,354 @@
-# Installation Guide
+<div align="center">
 
-**Complete setup from basic mode to full Device Owner lockdown**
+# 🚀 FreeKiosk Installation Guide
 
-[Docs Home](README) • [Features](Features-and-Modes) • [ADB Config](ADB-Configuration)
+_Complete path from first install to full Device Owner lockdown._
 
+<p>
+  <a href="README.md">Docs Home</a> •
+  <a href="features-and-modes.md">Modes</a> •
+  <a href="adb-configuration.md">ADB Configuration</a>
+</p>
+
+</div>
 
 > [!TIP]
-> For production deployments or public-facing tablets, go directly to [Device Owner Mode](#device-owner-mode-advanced).
+> If you are deploying public-facing tablets, skip directly to Device Owner mode.
+
+---
 
 ## Table of Contents
 
-- [Basic Mode (No PC Required)](#basic-mode-no-pc-required)
-- [Device Owner Mode (Advanced)](#device-owner-mode-advanced)
-- [What's the Difference?](#whats-the-difference)
+- [Quick Install (Basic Mode)](#quick-install-basic-mode)
+- [Advanced Install (Device Owner Mode)](#advanced-install-device-owner-mode)
 - [Troubleshooting](#troubleshooting)
-- [Removing Device Owner](#removing-device-owner)
 - [Uninstall](#uninstall)
 
+---
 
-## Basic Mode (No PC Required)
-
-**Perfect for:** Testing, personal use, or when you don't have a PC available.
+## Quick Install (Basic Mode)
 
 ### Requirements
-
-- Android tablet (version 8.0+)
+- Android tablet 8.0+
 - APK file from [Releases](https://github.com/rushb-fr/freekiosk/releases)
-- PIN code (4-6 digits)
 
-### Installation Steps
+### Steps
 
-**1. Download APK**
-- Visit [GitHub Releases](https://github.com/rushb-fr/freekiosk/releases)
-- Download the latest `FreeKiosk-vX.X.X.apk`
-- Transfer to tablet (USB, email, or direct download)
+1. **Download APK**
+   - Go to [Releases](https://github.com/rushb-fr/freekiosk/releases)
+   - Download `FreeKiosk-v1.0.0.apk`
 
-**2. Install**
-- Open the APK file on your tablet
-- Allow "Install from unknown sources" if prompted
-- Complete installation
+2. **Install**
+   - Transfer APK to tablet (USB, email, download)
+   - Open APK file
+   - Allow "Install from unknown sources" if asked
+   - Install
 
-**3. Configure**
-- Open FreeKiosk app
-- Tap **5 times** on the secret button (bottom-right corner)
-- Enter your PIN code
-- Set your target URL or app
-- Configure additional settings as needed
+3. **Configure**
+   - Open FreeKiosk
+   - Tap 5 times on the secret button (default: bottom-right)
+   - Enter settings
+   - Set your URL
+   - Set PIN code
 
-**4. Start Kiosk Mode**
-- Tap "Start Kiosk Mode"
-- Your tablet is now locked in basic kiosk mode!
+4. **Start Kiosk Mode**
+   - Tap "Start Kiosk Mode"
+   - Done!
 
-> [!WARNING]
-> Basic mode allows some system interactions (notifications, back button). For complete lockdown, use Device Owner mode below.
+⚠️ **Note**: Basic mode allows some system interactions (notifications, back button in some cases).
 
+---
 
-## Device Owner Mode (Advanced)
+## Advanced Install (Device Owner Mode)
 
-**Perfect for:** Production deployments, public displays, corporate kiosks, complete lockdown.
+For **complete lockdown** with no system interruptions.
 
 ### Requirements
-
-- Android tablet (version 8.0+)
-- Computer (Windows, Mac, or Linux)
+- Android 8.0+ tablet
+- Windows/Mac/Linux PC
 - USB cable
-- ADB tool (Android Debug Bridge)
+- ADB tool (15 MB)
 
 ### Step 1: Install ADB
 
-#### Windows
+Choose your operating system:
 
-1. Download [SDK Platform Tools](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) (~15 MB)
+#### 🪟 Windows
+
+1. Download [SDK Platform Tools](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) (15 MB)
 2. Extract to `C:\platform-tools\`
-3. Open Command Prompt in that directory
+3. Done!
 
-#### Mac
+#### 🍎 Mac
 
 **Option A: Homebrew** (recommended)
-```bash
 brew install android-platform-tools
-```
+
+
 
 **Option B: Manual**
 1. Download [SDK Platform Tools](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip)
 2. Extract and add to PATH
 
-#### Linux
+#### 🐧 Linux
 
 **Ubuntu/Debian:**
-```bash
 sudo apt install adb
-```
+
+
 
 **Fedora:**
-```bash
 sudo dnf install android-tools
-```
+
+
+
+---
+
 ### Step 2: Prepare Tablet
 
 #### 1. Remove All Accounts
 
-Device Owner requires **no active user accounts**. A factory reset is **not required**.
+Device Owner requires that **no user accounts** are active on the device. A factory reset is **not** required.
 
-**Remove these accounts:**
-- Google accounts (Settings → Accounts → Google → Remove)
-- Samsung accounts (Settings → Accounts → Samsung → Remove)
-- Work/Microsoft 365 accounts
-- SIM card (remove or disable SIM profile)
+1. Go to **Settings → Accounts**
+2. Remove **every** account (Google, Samsung, Microsoft 365, etc.)
+3. Remove your SIM card or disable the SIM profile — Android may keep a SIM-linked account active
+4. Verify: Settings → Accounts should show **no accounts**
 
-**Verify:** Settings → Accounts should show "No accounts"
+⚠️ **IMPORTANT**: You can sign back into all your accounts **after** Device Owner is activated.
 
-> [!IMPORTANT]
-> You can sign back in **after** Device Owner is activated.
-
-> [!NOTE]
-> **Fallback:** If the `dpm` command fails after removing accounts, perform a factory reset (Settings → System → Reset → Factory data reset). Do **not** add any account before activating Device Owner.
+> **Fallback**: If the `dpm` command still fails after removing accounts (some devices retain hidden accounts after a reboot), perform a factory reset: Settings → System → Reset → Factory data reset. After reset, do **not** add any account before activating Device Owner.
 
 #### 2. Enable USB Debugging
 
-1. **Enable Developer Mode:** Settings → About tablet → Tap "Build number" 7 times
-2. **Enable USB Debugging:** Settings → System → Developer options → Enable "USB debugging"
+- Settings → About tablet
+- Tap "Build number" **7 times** (Developer mode enabled)
+- Go back → Settings → System → Developer options
+- Enable **"USB debugging"**
 
 #### 3. Install FreeKiosk
 
-1. Transfer APK to tablet
-2. Install the APK
-3. **Do NOT open yet** - wait for Device Owner activation
+- Transfer APK to tablet
+- Install the APK
+- Do NOT open yet
+
+---
+
 ### Step 3: Activate Device Owner
 
 #### 1. Connect Tablet to PC
 
-- Connect tablet to PC via USB cable
-- On tablet, check "Always allow from this computer"
-- Tap "Allow" on the USB debugging popup
+- Use USB cable
+- Tablet will show "Allow USB debugging?" popup
+- Check "Always allow from this computer"
+- Tap "Allow"
 
 #### 2. Verify Connection
 
 **Windows:**
-```bash
 cd C:\platform-tools
 adb devices
-```
+
+
 
 **Mac/Linux:**
-```bash
 adb devices
-```
 
-**Expected output:**
-```
+
+
+You should see:
 List of devices attached
-ABC123XYZ    device
-```
+ABC123XYZ device
 
-> [!NOTE]
-> If you see "unauthorized", check the tablet screen for the authorization popup.
+
+
+If you see "unauthorized" → Check tablet screen for popup
 
 #### 3. Set Device Owner
 
-Run this command:
-
-```bash
+**Run this command:**
 adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver
-```
+
+
 
 **Expected output:**
-```
 Success: Device owner set to package com.freekiosk
 Active admin set to component {com.freekiosk/com.freekiosk.DeviceAdminReceiver}
-```
 
-> [!TIP]
-> **Success!** Your tablet is now in Device Owner mode.
 
-#### 4. Reboot (Optional)
 
-```bash
+✅ **Success!** Your tablet is now in Device Owner mode.
+
+#### 4. Reboot (optional)
+
 adb reboot
-```
 
-### Step 4: Configure and Launch
 
-1. Open FreeKiosk from the app drawer
-2. Configure URL/app and PIN in settings
-3. Tap "Start Kiosk Mode"
-4. Full lockdown is now active!
 
+---
+
+### Step 4: Launch FreeKiosk
+
+1. Open FreeKiosk app
+2. Configure URL and PIN
+3. Start kiosk mode
+4. Done! Complete lockdown active.
+
+---
 
 ## What's the Difference?
 
 | Feature | Basic Mode | Device Owner Mode |
-|---------|:----------:|:-----------------:|
-| **Kiosk Lockdown** | Partial | Complete |
-| **System Notifications** | Visible | Blocked |
-| **Status Bar** | May appear | Hidden |
-| **Navigation Buttons** | Accessible | Disabled |
-| **Home Button** | May work | Disabled |
-| **Recent Apps** | Accessible | Disabled |
-| **Samsung Popups** | Can appear | Blocked |
-| **Exit Without PIN** | Possible | Impossible |
-| **Auto-start on Boot** | Yes | Yes |
-| **Recommended For** | Testing, personal | Production, public |
+|---------|-----------|-------------------|
+| Kiosk lockdown | Partial | Complete |
+| System notifications | Visible | Blocked |
+| Status bar | May appear | Hidden |
+| Navigation buttons | Accessible | Disabled |
+| Home button | May work | Disabled |
+| Recent apps | Accessible | Disabled |
+| Samsung popups | Can appear | Blocked |
+| Exit without PIN | Possible (long press) | Impossible |
+| Auto-start on boot | Yes | Yes |
+| **Recommended for** | Testing, personal use | Production, public displays |
 
+---
 
 ## Troubleshooting
 
 ### "adb: command not found" (Windows)
 
-**Cause:** Not in the platform-tools directory
+**Cause**: Not in platform-tools directory
 
-**Solution:**
-```bash
+**Solution**:
 cd C:\platform-tools
 adb devices
-```
+
+
 
 ### "Not allowed to set the device owner"
 
-**Causes & Solutions:**
+**Cause**: One or more user accounts exist on the device (Google, Samsung, Microsoft, SIM profile, etc.)
 
-| Cause | Solution |
-|-------|----------|
-| User accounts exist | Remove ALL accounts (Google, Samsung, Microsoft) |
-| Hidden SIM account | Remove SIM card or disable SIM profile |
-| Device-specific accounts | Factory reset and try again (no accounts added) |
+**Solution**:
+1. Go to Settings → Accounts and remove **all** accounts
+2. Remove SIM card or disable SIM profile (Android may keep a hidden SIM account)
+3. Try the Device Owner command again
+4. **Fallback**: If it still fails, factory reset the tablet and do **not** add any account before running the command
 
 ### "No devices/emulators found"
 
-**Causes & Solutions:**
+**Causes**:
+- USB cable not connected
+- USB debugging not enabled
+- Driver issues (Windows)
 
-| Cause | Solution |
-|-------|----------|
-| USB not connected | Check USB cable connection |
-| USB debugging disabled | Enable in Developer Options |
-| Driver issues (Windows) | Install [USB drivers](https://developer.android.com/studio/run/oem-usb) |
-| Popup not accepted | Check tablet for "Allow USB debugging" popup |
+**Solutions**:
+1. Check USB cable is connected
+2. Verify USB debugging is enabled
+3. Check tablet screen for "Allow USB debugging?" popup
+4. Run `adb devices` to verify connection
+5. **Windows**: Install [USB drivers](https://developer.android.com/studio/run/oem-usb)
 
-### Tablet Not Recognized (Windows)
+### Tablet not recognized (Windows)
 
-Install manufacturer USB drivers:
-
-- **Samsung:** [Samsung USB Driver](https://developer.samsung.com/android-usb-driver)
-- **Other brands:** Search "[Brand] USB driver for Windows"
+**Solution**: Install manufacturer's USB drivers
+- Samsung: [Samsung USB Driver](https://developer.samsung.com/android-usb-driver)
+- Other brands: Search "[Brand] USB driver for Windows"
 
 ### "Error: Not enough permissions" (Linux)
 
-**Quick fix:**
-```bash
+**Solution**:
 sudo adb kill-server
 sudo adb start-server
 adb devices
-```
 
-**Permanent fix:**
-```bash
+
+
+Or configure udev rules (permanent fix):
 sudo nano /etc/udev/rules.d/51-android.rules
-```
-Add: `SUBSYSTEM=="usb", ATTR{idVendor}=="[vendor_id]", MODE="0666", GROUP="plugdev"`
-```bash
+
+Add: SUBSYSTEM=="usb", ATTR{idVendor}=="[vendor_id]", MODE="0666", GROUP="plugdev"
 sudo udevadm control --reload-rules
-```
-
-### Device Owner Set But Kiosk Doesn't Lock Completely
-
-1. Reboot the tablet
-2. Exit and restart kiosk mode
-3. Verify Device Owner is active
 
 
-## Removing Device Owner
+
+### Device Owner set but kiosk doesn't lock completely
+
+**Solution**:
+1. Reboot tablet
+2. Open FreeKiosk
+3. Go to Settings (5 taps bottom-right)
+4. Tap "Exit Kiosk Mode" then "Start Kiosk Mode" again
+
+---
+
+## Remove Device Owner
 
 ### Option 1: Via FreeKiosk App
 
-1. Tap 5 times on secret button (bottom-right)
-2. Enter your PIN code
-3. Tap "⚠️ Remove Device Owner" button
+1. Tap 5 times on the secret button (default: bottom-right)
+2. Enter your PIN
+3. Tap "⚠️ Remove Device Owner" button (NOT "Exit Kiosk Mode")
 4. Confirm the action
-5. Device Owner removed and settings reset
+5. Device Owner is removed and all settings are reset
 
-> [!WARNING]
-> "Exit Kiosk Mode" only closes the app but keeps Device Owner active. Use "Remove Device Owner" to completely disable it.
+⚠️ **Note**: "Exit Kiosk Mode" only closes the app but keeps Device Owner active.
 
 ### Option 2: Via ADB
 
-```bash
 adb shell dpm remove-active-admin com.freekiosk/.DeviceAdminReceiver
-```
 
+
+---
 
 ## Uninstall
 
 ### If Device Owner is Active
 
-1. Remove Device Owner (see above)
-2. Uninstall app normally
+1. Remove Device Owner first (see above)
+2. Then uninstall normally
 
 ### Standard Uninstall
 
-Settings → Apps → FreeKiosk → Uninstall
+- Settings → Apps → FreeKiosk → Uninstall
 
+---
 
-## Quick FAQ
+## FAQ
 
-**Do I need to root my tablet?**
-No! FreeKiosk uses Android's official Device Owner API.
+**Q: Do I need to root my tablet?**  
+A: No! FreeKiosk uses Android's official Device Owner API (no root required).
 
-**Can I use FreeKiosk without Device Owner?**
-Yes! Basic mode works, but lockdown is not complete.
+**Q: Can I use FreeKiosk without Device Owner?**  
+A: Yes! Basic mode works without Device Owner, but lockdown is not complete.
 
-**Does Device Owner void my warranty?**
-No. It's an official Android feature with no system modifications.
+**Q: Does Device Owner void my warranty?**  
+A: No. Device Owner is an official Android feature. No modifications are made to the system.
 
-**Can I have multiple Device Owner apps?**
-No. Android allows only ONE Device Owner per device.
+**Q: Can I have multiple apps in Device Owner mode?**  
+A: No. Android allows only ONE Device Owner per device. FreeKiosk must be the only one.
 
-**Can I use my tablet normally after removing Device Owner?**
-Yes! Just remove Device Owner and uninstall.
+**Q: Can I still use my tablet normally after removing Device Owner?**  
+A: Yes! Just exit kiosk mode and uninstall. Your tablet returns to normal state.
 
-**Does it work on Fire tablets (Amazon)?**
-Should work, but not officially tested.
+**Q: Does it work on Fire tablets (Amazon)?**  
+A: Should work, but not officially tested. Device Owner setup may differ.
 
+---
+
+## Video Tutorial
+
+🎥 Coming soon! Subscribe to [Rushb YouTube](https://youtube.com/@rushb) for updates.
+
+---
 
 ## Need Help?
 
-- **FAQ:** [Complete FAQ](FAQ)
-- **Community:** [GitHub Discussions](https://github.com/rushb-fr/freekiosk/discussions)
-- **Bug Reports:** [GitHub Issues](https://github.com/rushb-fr/freekiosk/issues)
-- **Email:** support@freekiosk.app
+- 📖 Check [FAQ](faq.md)
+- 💬 Open a [Discussion](https://github.com/rushb-fr/freekiosk/discussions)
+- 🐛 Report a [Bug](https://github.com/rushb-fr/freekiosk/issues)
+- 📧 Email: support@freekiosk.app
+
+---
+
+**Made with ❤️ by [Rushb](https://rushb.io)**
